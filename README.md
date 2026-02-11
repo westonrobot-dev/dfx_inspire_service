@@ -14,13 +14,15 @@
 </div>
 
 
-The user sends `unitree_go::msg::dds::MotorCmds_` messages to the `rt/inspire/cmd` topic to control the dexterous hand,
-and receives `unitree_go::msg::dds::MotorStates_` messages from the `rt/inspire/state` topic to obtain its status.
+The user sends `unitree_go::msg::dds::MotorCmds_` messages to the `rt/ee/cmd` topic to control the dexterous hand,
+and receives `unitree_go::msg::dds::MotorStates_` messages from the `rt/ee/state` topic to obtain its status.
+
+The default DDS namespace is `ee` (configurable via `--namespace`).
 
 ```mermaid
 graph LR
-A(user) --rt/inspire/cmd--> B(H1 or G1)
-B --rt/inspire/state--> A
+A(user) --rt/ee/cmd--> B(H1 or G1)
+B --rt/ee/state--> A
 ```
 
 The IDL data is an array containing joint-level values for all 12 motors of both hands.

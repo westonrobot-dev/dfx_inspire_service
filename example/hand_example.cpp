@@ -16,11 +16,11 @@
 
 /**
  * @brief Unitree H1 Hand Controller
- * The user can subscribe to "rt/inspire/state" to get the current state of the hand and publish to "rt/inspire/cmd" to control the hand.
- * 
+ * The user can subscribe to "rt/ee/state" to get the current state of the hand and publish to "rt/ee/cmd" to control the hand.
+ *
  *                  IDL Types
- * user ---(unitree_go::msg::dds_::MotorCmds_)---> "rt/inspire/cmd"
- * user <--(unitree_go::msg::dds_::MotorStates_)-- "rt/inspire/state"
+ * user ---(unitree_go::msg::dds_::MotorCmds_)---> "rt/ee/cmd"
+ * user <--(unitree_go::msg::dds_::MotorStates_)-- "rt/ee/state"
  * 
  * @attention Currently the hand only supports position control, which means only the `q` field in idl is used.
  */
@@ -103,11 +103,11 @@ private:
     void InitDDS_()
     {
         handcmd = std::make_shared<unitree::robot::ChannelPublisher<unitree_go::msg::dds_::MotorCmds_>>(
-            "rt/inspire/cmd");
+            "rt/ee/cmd");
         handcmd->InitChannel();
         cmd.cmds().resize(12);
         handstate = std::make_shared<unitree::robot::ChannelSubscriber<unitree_go::msg::dds_::MotorStates_>>(
-            "rt/inspire/state");
+            "rt/ee/state");
         handstate->InitChannel([this](const void *message){
             std::lock_guard<std::mutex> lock(mtx);
             state = *(unitree_go::msg::dds_::MotorStates_*)message;
